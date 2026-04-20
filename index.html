@@ -5,9 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Configura o arquivo CSS, o titulo e o icone da pagina -->
-  <title>Solucaut - Gerador de Assinaturas</title>
+  <title>Lyvox - Gerador de Assinaturas</title>
   <link rel="stylesheet" type="text/css" href="index.css" />
-  <link rel="icon" href="https://solucaut.com.br/assinatura/img/favicon.png" type="image/png">
+  <link rel="icon" href="./assets/imgs/icon.png" type="image/png">
 </head>
 
 <body>
@@ -18,11 +18,10 @@
       <!-- Cria um cabecalho com a logo e o nome/slogan -->
       <div class="header">
         <span>
-          <img src="https://solucaut.com.br/assinatura/img/icone.png" class="assinaturaImagem"
-            style="max-width: 100px;">
+          <img src="./assets/imgs/logo.png" class="assinaturaImagem"
+            style="max-width: 250px;">
         </span>
-        <h1 class="display-4">Solucaut</h1>
-        <p class="h2"> Soluções em Controle, Automação e Eletrônica</p>
+        <p>Consultoria e Tecnologia</p>
       </div>
 
 
@@ -38,7 +37,10 @@
             <p>Sobrenome:</p><input type="text" id="sobrenome" class="input-text">
           </div>
           <div class="form-input">
-            <p>Celular:</p><input type="tel" id="celular" class="input-text">
+            <p>Celular:</p><input type="tel" id="celular" class="input-text" placeholder="+55 11 99999-9999">
+          </div>
+          <div class="form-input">
+            <p>E-mail:</p><input type="email" id="email" class="input-text" value="lyvox.consult@gmail.com">
           </div>
           <div class="form-input">
             <!-- Nesse campo em especifico tem um <select> no lugar da <input> -->
@@ -48,6 +50,7 @@
                <option value="" selected disabled></option>
 
                <optgroup label="Presidência">
+                <option value="CEO">CEO</option>
                 <option value="Presidente">Presidente</option>
                 <option value="Vice-Presidente">Vice-Presidente</option>
               </optgroup>
@@ -98,71 +101,58 @@
 
         <!-- Cria a divisao que sera usada para copiar a assinatura -->
         <div class="assinatura-div" id="assinatura-div">
-          <!-- Adiciona dentro dela uma tabela -->
-          <!--  -->
-          <!-- 
-          |-------------------------------------|
-          |      |       | |------------------| |
-          |      |       | | icone | telefone | |
-          |      | nome  | |------------------| |
-          | logo | cargo | | icone | telefone | |
-          |      |       | |------------------| |
-          |      |       | | icone |   site   | |
-          |      |       | |------------------| |
-          |-------------------------------------|
-        -->
-
-          <table cellpadding="0" cellspacing="0">
-            <td>
-              <a href="http://clicknabio.com/solucaut">
-                <img style="width: 130px;" src="https://solucaut.com.br/assinatura/img/icone-ass.png" />
-              </a>
-            </td>
-            <td style="padding-left: 20px; white-space: nowrap;">
-              <h3 style="margin: 0px; font-size: 18px; white-space: nowrap;">
-                <span id="nome-assinatura">Nome Sobrenome</span>
-              </h3>
-              <p style="margin: 0px; font-size: 14px; line-height: 22px; white-space: nowrap;">
-                <span id="cargo-assinatura">Cargo na empresa</span>
-              </p>
-            </td>
-            <td style="padding-left: 30px; text-decoration: none; color: #000000; font-size: 12px;">
-              <table>
-                <tr height="25" style="vertical-align: middle;">
-                  <td width="30" style="vertical-align: middle;">
-                    <img src="https://solucaut.com.br/assinatura/img/account_circle-24px.png">
-                  </td>
-                  <td style="vertical-align: middle;">
-                    <a id="celular-assinatura" href="https://wa.me/5599999999999" style="text-decoration: none; color: #000000; font-size: 14px;
-                            vertical-align: middle; white-space: nowrap;">
-                      <span>99 99999 9999</span>
-                    </a>
-                  </td>
-                </tr>
-                <tr height="25" style="vertical-align: middle;">
-                  <td width="30" style="vertical-align: middle;">
-                    <img src="https://solucaut.com.br/assinatura/img/work-24px.png">
-                  </td>
-                  <td>
-                    <a href="https://wa.me/5543991067991" style="text-decoration: none; color: #000000; font-size: 14px;
-                            vertical-align: middle; white-space: nowrap;">
-                      <span>43 99106 7991</span>
-                    </a>
-                  </td>
-                </tr>
-                <tr height="25" style="vertical-align: middle;">
-                  <td width="30" style="vertical-align: middle;">
-                    <img src="https://solucaut.com.br/assinatura/img/link-24px.png">
-                  </td>
-                  <td>
-                    <a href="http://clicknabio.com/solucaut" style="text-decoration: none; color: #000000; font-size: 14px;
-                            vertical-align: middle; white-space: nowrap;">
-                      <span>Solucaut</span>
-                    </a>
-                  </td>
-                </tr>
-              </table>
-            </td>
+          <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; background-color: #f5f6f1; font-family: 'Outfit', Arial, sans-serif; border-radius: 12px; overflow: hidden; max-width: 650px;">
+            <tr>
+              <td style="padding: 36px 40px;">
+                <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
+                  <tr>
+                    <td style="vertical-align: middle; padding-right: 36px; border-right: 2px solid #008D7D; text-align: center;">
+                      <img style="width: 155px; display: block; border: none; margin: 0; background-color: #f5f6f1;" src="./assets/imgs/logo.png" alt="Lyvox" />
+                    </td>
+                    <td style="padding-left: 36px; vertical-align: middle;">
+                      <h3 style="margin: 0; font-size: 24px; color: #0C1D36; font-weight: 700; line-height: 1.1; letter-spacing: -0.5px;">
+                        <span id="nome-assinatura" style="color: #0C1D36;">Nome Sobrenome</span>
+                      </h3>
+                      <p style="margin: 6px 0 20px 0; font-size: 12px; color: #008D7D; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px;">
+                        <span id="cargo-assinatura" style="color: #008D7D;">Cargo na empresa</span>
+                      </p>
+                      <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
+                        <tr>
+                          <td style="padding-bottom: 20px;">
+                            <a id="email-assinatura" href="mailto:lyvox.consult@gmail.com" style="text-decoration: none; color: #4A5568; font-size: 14px; font-weight: 500;">
+                              lyvox.consult@gmail.com
+                            </a>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <table border="0" cellspacing="0" cellpadding="0" style="border-collapse: collapse;">
+                              <tr>
+                                <td align="center" bgcolor="#0C1D36" style="border-radius: 16px; padding: 6px 14px;">
+                                  <a href="https://lyvox.com.br" target="_blank" style="font-size: 10px; font-family: 'Outfit', Arial, sans-serif; color: #ffffff; text-decoration: none; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase;">Site</a>
+                                </td>
+                                <td width="8" style="background-color: transparent;"></td>
+                                <td align="center" bgcolor="#008D7D" style="border-radius: 16px; padding: 6px 14px;">
+                                  <a id="celular-assinatura" href="https://wa.me/5511961482455" target="_blank" style="font-size: 10px; font-family: 'Outfit', Arial, sans-serif; color: #ffffff; text-decoration: none; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase;">WhatsApp</a>
+                                </td>
+                                <td width="8" style="background-color: transparent;"></td>
+                                <td align="center" bgcolor="#0C1D36" style="border-radius: 16px; padding: 6px 14px;">
+                                  <a href="https://www.linkedin.com/in/lyvox-consultoria-tech-749b54404/" target="_blank" style="font-size: 10px; font-family: 'Outfit', Arial, sans-serif; color: #ffffff; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; text-decoration: none;">LinkedIn</a>
+                                </td>
+                                <td width="8" style="background-color: transparent;"></td>
+                                <td align="center" bgcolor="#0C1D36" style="border-radius: 16px; padding: 6px 14px;">
+                                  <span style="font-size: 10px; font-family: 'Outfit', Arial, sans-serif; color: #ffffff; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; cursor: default;">Instagram</span>
+                                </td>
+                              </tr>
+                            </table>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
           </table>
         </div>
       </div>
@@ -175,13 +165,13 @@
       </div>
 
       <!-- Cria divisao para o rodape com as informacoes -->
-      <footer class="">
-        <div class="">
-          <a href="https://github.com/Solucaut/Gerador-de-assinaturas" target="blank">
-            <img src="./assets/GitHub-Mark-64px.png" alt="Github">
+      <footer>
+        <p>© 2026 Lyvox - Consultoria e Tecnologia</p>
+        <div style="margin-top: 15px;">
+          <a href="https://github.com/pedro" target="blank">
+            <img src="./assets/GitHub-Mark-64px.png" alt="Github" style="width: 24px; opacity: 0.5;">
           </a>
         </div>
-        <p style="display: block;">O projeto é open source, fique a vontade para fazer um fork e criar sua própria versão</p>
       </footer>
       
     </div>

@@ -7,38 +7,41 @@ buttonCopiar.onclick = copiar;
 const nomeInput = document.getElementById('nome');
 const sobrenomeInput = document.getElementById('sobrenome');
 const celularInput = document.getElementById('celular');
+const emailInput = document.getElementById('email');
 const cargosInput = document.getElementById('cargos');
 
-// adiciona um metodo que realiza uma funcao quando um eventoacontece
-// no caso o evento chama-se: "input" e ocorre quando o texto digitado se altera
-// ou quando o valor selecionado altera
+// adiciona um metodo que realiza uma funcao quando um evento acontece
 nomeInput.addEventListener('input', () => btn())
 sobrenomeInput.addEventListener('input', () => btn())
 celularInput.addEventListener('input', () => btn())
+emailInput.addEventListener('input', () => btn())
 cargosInput.addEventListener('input', () => btn())
 
 // encontra os campos a serem preenchidos na assinatura
 const nomeCompletoField = document.getElementById('nome-assinatura');
 const celularField = document.getElementById('celular-assinatura');
 const cargoField = document.getElementById('cargo-assinatura');
+const emailField = document.getElementById('email-assinatura');
 
 function btn() {
   // recebe as informacoes das inputs
   var nome = nomeInput.value;
   var sobrenome = sobrenomeInput.value;
   var celular = celularInput.value;
-  var cargo = cargosInput.options[cargosInput.selectedIndex].value;
+  var email = emailInput.value;
+  var cargo = cargosInput.options[cargosInput.selectedIndex].value || 'Cargo na empresa';
 
-  let nomeCompleto = nome + ' ' + sobrenome
+  let nomeCompleto = (nome || sobrenome) ? (nome + ' ' + sobrenome) : 'Nome Sobrenome';
 
   // coloca os valores nos lugares na assinatura
   nomeCompletoField.innerHTML = editaNome(nomeCompleto);
-  celularField.innerHTML = editaCelular(celular)
+  emailField.innerHTML = email || 'lyvox.consult@gmail.com';
   cargoField.innerHTML = cargo;
 
-  // configura os atributos de link
-  celularField.setAttribute('href', `https://wa.me/55${editaCelular(celular).replace(/ /g, '')}`);
-  // wa.me e o site que redireciona para o whatsapp com o numero a frente
+  // configura os atributos de link (WhatsApp e Email)
+  let numVal = celular || '+5511961482455';
+  celularField.setAttribute('href', `https://wa.me/${numVal.replace(/[^0-9]/g, '')}`);
+  emailField.setAttribute('href', `mailto:${email || 'lyvox.consult@gmail.com'}`);
 }
 
 function editaNome(nome) {

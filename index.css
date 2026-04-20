@@ -1,26 +1,23 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap');
 
-@font-face {
-  font-family: Kelson;
-  src: url('./assets/font/KelsonSans-Bold.woff') format('woff'),
-      url('./assets/font/KelsonSans-Bold.eot') format('embedded-opentype');
-  font-weight: bold;
-}
-
-@font-face {
-  font-family: Kelson;
-  src: url('./assets/font/KelsonSans-Normal.woff') format('woff'),
-      url('./assets/font/KelsonSans-Normal.eot') format('embedded-opentype');
-  font-weight: normal;
+:root {
+  --primary-navy: #0C1D36;
+  --accent-teal: #008D7D;
+  --bg-cream: #F7F6F2;
+  --white: #ffffff;
+  --text-gray: #4A5568;
 }
 
 body {
-  font-family: 'Montserrat', Arial, sans-serif;
-  background-color: #ededed;
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--primary-navy);
+  margin: 0;
+  padding: 0;
 }
 
 .app {
-  padding: 2vh 2vw 2vh 2vw;
+  padding: 4vh 2vw;
 }
 
 .content {
@@ -34,78 +31,79 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding-left: 2vw;
-  padding-right: 2vw;
+  margin-bottom: 40px;
 }
+
+.header img {
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+  margin-bottom: 20px;
+}
+
 .header h1 {
-  font-family: 'Kelson', Arial, sans-serif;
-  font-size: 56px;
-  font-weight: bold;
+  font-size: 52px;
+  font-weight: 700;
   margin: 0;
+  color: var(--primary-navy);
+  letter-spacing: -1px;
 }
+
 .header p {
-  font-family: 'Kelson', Arial, sans-serif;
-  font-size: 32px;
-  font-weight: normal;
-  margin: 0;
+  font-size: 24px;
+  font-weight: 300;
+  margin: 5px 0 0 0;
+  color: var(--accent-teal);
 }
 
 /* Formulario */
-
 .forms {
-  margin-top: 5vh;
-  padding: 5vh 1vw 5vh 1vw;
-  align-items: center;
+  margin-top: 20px;
+  background: var(--white);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(12, 29, 54, 0.05);
 }
+
 .forms form {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  gap: 20px;
 }
+
 .form-input {
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  /* top right bottom left */
-  padding: 1vh 1vw 1vh 1vw;
-  text-align: right;
+  flex-direction: column;
+  gap: 8px;
 }
+
 .form-input p {
-  width: 15%;
+  margin: 0;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--text-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
-label {
-  color: #5b3314;
-}
+
 input,
 select {
   outline: none;
   box-sizing: border-box;
-  border: 2px solid #ff5100;
-  border-radius: 10px;
-  height: 40px;
-  background-color: #ff5100;
-  color: #ffffff;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 12px;
+  height: 48px;
+  background-color: var(--white);
+  color: var(--primary-navy);
   font-family: inherit;
-  width: 78%;
-  text-align: center;
+  padding: 0 16px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  width: 100%;
 }
+
 input:focus,
 select:focus {
-  outline: none;
-  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.25);
-}
-button {
-  font-family: inherit;
-  border-radius: 10px;
-  border: 0;
-  background-color: #ff5100;
-  box-shadow: 2px 2px 20px rgba(0, 0, 0, 0.25);
-  color: #ffffff;
-  outline: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: 500ms;
+  border-color: var(--accent-teal);
+  box-shadow: 0 0 0 4px rgba(0, 141, 125, 0.1);
 }
 
 /* Botao */
@@ -113,20 +111,33 @@ button {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding-top: 15px;
+  padding-top: 30px;
 }
+
 button {
   cursor: pointer;
-  padding: 0 10px;
-}
-button:hover {
-  background-color: #27ae60;
-  color: white;
-  transition: 100ms;
-}
-button h2 {
+  padding: 16px 32px;
+  font-family: inherit;
+  border-radius: 12px;
+  border: 0;
+  background-color: var(--accent-teal);
+  color: var(--white);
+  font-weight: 600;
   font-size: 16px;
-  font-weight: 500;
+  box-shadow: 0 4px 15px rgba(0, 141, 125, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button:hover {
+  background-color: var(--primary-navy);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(12, 29, 54, 0.2);
+}
+
+button h2 {
+  font-size: 18px;
+  margin: 0;
+  font-weight: 600;
 }
 
 /* Assinatura */
@@ -141,6 +152,10 @@ button h2 {
 .assinatura-div {
   background-color: #ffffff;
   display: inline-block;
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 4px 15px rgba(12, 29, 54, 0.05);
 }
 
 /* Rodape */
